@@ -49,7 +49,7 @@ There are no additional restrictions for parser method name and name of its para
 
 ### Options type
 
-Options type contains properties, which are gonna be parsed from the supplied arguments by еру argument parser method. There are two types of properties from the perspective of a parser: actual options and parameters, including ordinal parameters and remaining parameters. For detailed information about them check out options and parameters pages respectively.
+Options type contains properties, which are gonna be parsed from the supplied arguments by еру argument parser method. There are two types of properties from the perspective of a parser: actual options and parameters, including ordinal parameters and remaining parameters. For detailed information about them check out [options](Options) and parameters pages respectively.
 
 ### Result of argument parsing
 
