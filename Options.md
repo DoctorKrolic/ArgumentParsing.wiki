@@ -109,7 +109,7 @@ There is also a separate subclass of options called "sequence" options. Valid ty
 - `IReadOnlyList<T>`
 - `ImmutableArray<T>`
 
-...where `T` is a valid base option type.
+...where `T` is a valid base type.
 
 > [!NOTE]
 > The list of valid sequence type collections is intentionally limited to immutable collection types/interfaces. Future additions to this list will follow the same principal, meaning that sequence types like `List<T>` are probably never gonna be added

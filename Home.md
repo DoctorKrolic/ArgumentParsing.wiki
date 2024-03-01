@@ -49,7 +49,7 @@ There are no additional restrictions for parser method name and name of its para
 
 ### Options type
 
-Options type contains properties, which are gonna be parsed from the supplied arguments by еру argument parser method. There are two types of properties from the perspective of a parser: actual options and parameters, including ordinal parameters and remaining parameters. For detailed information about them check out [options](Options) and parameters pages respectively.
+Options type contains properties, which are gonna be parsed from the supplied arguments by еру argument parser method. There are two types of properties from the perspective of a parser: actual options and parameters, including ordinal parameters and remaining parameters. For detailed information about them check out [options](Options) and [parameters](Parameters) pages respectively.
 
 ### Result of argument parsing
 
@@ -134,4 +134,4 @@ class Options
 > In order to be able to have an extension method on the given `ParseResult<T>` type, options type `T` must have `internal` accessibility or above. If your options type is not accessible enough (e.g. it is a `private` nested class) no `ExecuteDefaults` implementation will be generated and you will get a warning about that. You may make your options type accessible or suppress the warning and handle different states of the given `ParseResult<T>` on your own
 
 > [!NOTE]
-> Due to a [roslyn bug](https://github.com/dotnet/roslyn/issues/69887) editor completions won't suggest you unimported `ExecuteDefaults` method by default. Ensure you have `using ArgumentParsing.Generated` in the scope to get this method in IntelliSense suggestions
+> Due to a [roslyn bug](https://github.com/dotnet/roslyn/issues/69887) editor completions won't suggest you unimported `ExecuteDefaults` method by default. Ensure you have `using ArgumentParsing.Generated;` in the scope to get this method in IntelliSense suggestions
