@@ -1,4 +1,4 @@
-## Prerequirements
+## Prerequisites
 
 Before diving into how library works there is one statement to be made: the central point of the library is generation of argument parser method, which is done in a standard manner for SG-related tasks: user specifies partial declaration part and annotates it with an attribute, so that generator can kick in and emit partial implementation part. However, since argument parser method _must_ return non-void type, this is considered to be an [extended partial methods](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/proposals/csharp-9.0/extending-partial-methods) feature, which is available only for C# 9 and above. This _does not_ mean, that you cannot use the library e.g. on .NET Framework, which is C# 7.3 at max. It just means that you _have to_ explicitly specify C# language version for target frameworks, that by default has version lower than C# 9. E.g. here is an example of project file (`.csproj`), which uses .NET Framework as a runtime, but configures language version to be C# 9:
 ```csproj
