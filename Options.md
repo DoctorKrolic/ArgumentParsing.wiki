@@ -16,6 +16,7 @@ Each option corresponds to a C# property in options type. In order to declare an
 ```cs
 using ArgumentParsing;
 
+[OptionsType]
 class Options
 {
     [Option]
@@ -26,6 +27,7 @@ Each option has short single character name, used in short argument syntax (e.g.
 ```cs
 using ArgumentParsing;
 
+[OptionsType]
 class Options
 {
     [Option] // No short name, long name `option-a`
@@ -50,6 +52,7 @@ class Options
 > ```cs
 > using ArgumentParsing;
 >
+> [OptionsType]
 > class Options
 > {
 >     [Option(null)] // This technically declares an option with no short name and no long name
@@ -122,6 +125,7 @@ Sequence options can take multiple values of their type `T` in a row, e.g. for t
 using ArgumentParsing;
 using System.Collections.Generic;
 
+[OptionsType]
 class Options
 {
     [Option('i')]

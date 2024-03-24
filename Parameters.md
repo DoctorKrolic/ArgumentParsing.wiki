@@ -6,6 +6,7 @@ Ordinal parameters represent separate values at their positions. In order to dec
 ```cs
 using ArgumentParsing;
 
+[OptionsType]
 class Options
 {
     [Parameter(0)]
@@ -26,6 +27,7 @@ Parameters are captured from _unbound_ arguments, i.e. areguments, that are not 
 ```cs
 using ArgumentParsing;
 
+[OptionsType]
 class Options
 {
     [Option('o')]
@@ -73,6 +75,7 @@ Remaining parameters are another kind of parameters. They represent all paramete
 using ArgumentParsing;
 using System.Collections.Immutable;
 
+[OptionsType]
 class Options
 {
     [RemainingParameters]
@@ -89,6 +92,7 @@ Here is an example of how remaining parameters work with ordinal ones:
 using ArgumentParsing;
 using System.Collections.Immutable;
 
+[OptionsType]
 class Options
 {
     [Parameter(0)]

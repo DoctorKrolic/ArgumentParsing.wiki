@@ -31,19 +31,18 @@ partial class Program
     private static partial ParseResult<Options> ParseArguments(string[] args);
 }
 
+[OptionsType]
 class Options
 {
 }
 ```
 
-> [!NOTE]
-> The generic argument `T` of `ParseResult<T>` is gonna be referred to as "options type" for the rest of this wiki. In the example above `Options` is an options type
-
 In the given example implementation of `ParseArguments` method and several helper classes will be supplied by the source generator, included in the library. In general, as soon as you annotate a partial declaration method with `[GeneratedArgumentParser]` attribute from `ArgumentParsing` namespace generator kicks in and tries to analyze method declaration and emit additional sources if possible. There are several restrictions applied to the signature of such parser method:
 - It must accept only one parameter by value, so no modifiers like `this`, `ref`, `scoped` and so on are allowed
 - Type of that parameter bust be a collection of `string`s. "Collection of `string`s" is defined as type, which can be enumerated in `foreach` loop with type of iterable variable being `string`. Examples of such types are `string[]`, `List<string>`, `IEnumerable<string>`, `ReadOnlySpan<string>` and so on. Things like `HashSet<string>` are also possible because they are legit collections of `string`s, but are not recommended since order of values when enumerating sets isn't strictly defined and can differ from the order, in which elements are added into such collection
 - The return type of parser method must be a `ParseResult<T>` from `ArgumentParsing.Results` namespace where `T` is a valid options type
-- "Valid options type" is non-special `class` or `struct`, which has a parameterless constructor. In example above `Options` is a valid options type
+- Valid options type is non-special `class` or `struct`, which has a parameterless constructor
+- Valid options type _must_ be annotated with `[OptionsType]` attribute from `ArgumentParsing` namespace
 
 If at least one condition from the list above is not satisfied, an approproate error diagnostic is gonna be reported in the editor or during command line build and generator won't produce any additional sources for this parser method.
 
@@ -51,13 +50,13 @@ There are no additional restrictions for parser method name and name of its para
 
 ### Options type
 
-Options type contains properties, which are gonna be parsed from the supplied arguments by еру argument parser method. There are two types of properties from the perspective of a parser: actual options and parameters, including ordinal parameters and remaining parameters. For detailed information about them check out [options](Options) and [parameters](Parameters) pages respectively.
+As soon as any `class`/`struct` is annotated with `[OptionsType]` attribute it becomes an options type. Additional diagnostics, including compiler errors, can be reported on the type itself and/or its members no matter whether the type is actually used in generated argument parser or not. Options type contains properties, which are gonna be parsed from the supplied arguments by the argument parser method. There are two types of properties from the perspective of a parser: actual options and parameters, including ordinal parameters and remaining parameters. For detailed information about them check out [options](Options) and [parameters](Parameters) pages respectively.
 
 ### Result of argument parsing
 
 As a result of argument parsing operation you get instance of `ParseResult<T>` structure. This type represent result of a parse operation in several different states. State of the given result can be accessed via its `State` property, which is of `ParseResultState` enum type from `ArgumentParsing.Results` namespace. Depending on its value `ParseResult<T>` can be in one of following states:
 - `ParseResultState.ParsedOptions`. In such case options type is correctly parsed from arguments without any errors. `ParseResult<T>` contains property of options type `T` called `Options`. In this case it holds the value of parsed options object
-- `ParseResultState.ParsedWithErrors`. In such case at least one parse error occured during argument parsing. `Errors` property of `ParseResult<T>` contains collection of errors occured then. For more information on parse errors check out possible parse errors page
+- `ParseResultState.ParsedWithErrors`. In such case at least one parse error occured during argument parsing. `Errors` property of `ParseResult<T>` contains collection of errors occured then
 - `ParseResultState.ParsedSpecialCommand`. In such case a special command (e.g. `--help` or `--version`) was parsed from the supplied arguments. `SpecialCommandHandler` property of `ParseResult<T>` contains corresponding special command handler object then. For more information on special commands check out [special commands page](SpecialCommands)
 - `ParseResultState.None`. This is a default value, which is normally not possible to get from argument parsing method. It means that an instance of `ParseResult<T>` was initialized with `default` keyword or created with a default `struct`s parameterless constructor
 
@@ -126,6 +125,7 @@ partial class Program
     }
 }
 
+[OptionsType]
 class Options
 {
     // Your options members here

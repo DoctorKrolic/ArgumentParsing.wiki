@@ -27,6 +27,7 @@ So given an options type:
 ```cs
 using ArgumentParsing;
 
+[OptionsType]
 class MyOptions
 {
     [Option('o')]
@@ -80,6 +81,9 @@ COMMANDS:
 ```
 It is possible to add additional help-related information via `[HelpInfo(description)]` attribute from `ArgumentParsing.SpecialCommands.Help` namespace where `description` is a description of that member. Here is an example of a previous options type with additional help info:
 ```cs
+using ArgumentParsing;
+
+[OptionsType]
 class MyOptions
 {
     [Option('o'), HelpInfo("This is an option")]
