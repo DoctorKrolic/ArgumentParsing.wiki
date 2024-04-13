@@ -79,11 +79,13 @@ Options support a wide variety of types.
 - Real numeric types: `float`, `double` and `decimal`
 - `bool`
 - Any `enum`
+- `DateTime`, `DateOnly`, `TimeOnly`
+- `TimeSpan`
 
 Parse strategies for each category are the following:
 - `string` option values are directly captured from supplied arguments
 - If value is single-character long it can be assigned to a `char` option. If `char` option encounters a value of length greater than one, a `BadOptionValueFormatError` is reported
-- All numeric types and `enum`s are parsed with their `TryParse` methods. If parsing fails, a `BadOptionValueFormatError` is reported
+- All numeric types, `enum`s and date/time-related options are parsed with their `TryParse` methods. If parsing fails, a `BadOptionValueFormatError` is reported. `CultureInfo.InvariantCulture` is used as a format provider for parsing when there is a `TryParse` overload, which accepts an `IFormatProvider`
 - `bool` options are somewhat special. If `bool` option is not specified in arguments, it is `false` by default. If it is specified, however, it automatically becomes `true`. `bool` options do not accept values. If a `bool` option is supplied with a value, a `FlagOptionValueError` is reported
 
 #### Nullable types
