@@ -1,4 +1,4 @@
-As a result of parse operation so called "special command" instead of options object can be parsed. In such case `ParseResult<T>` does not contain `Options`, but contains none-`null` `ISpecialCommandHandler`. Calling `Handle` method executes logic of parsed special command and returns an exit code, which is typically used to axit an app with (e.g. `ExecutesDefaults` implementation does that).
+As a result of parse operation so called "special command" instead of options object can be parsed. In such case `ParseResult<T>` does not contain `Options`, but contains none-`null` `ISpecialCommandHandler`. Calling `Handle` method executes logic of parsed special command and returns an exit code, which is typically used to exit an app with (e.g. `ExecutesDefaults` implementation does that).
 
 ### Special commands' semantics
 
@@ -18,7 +18,7 @@ TestConsoleApp 1.0.0
 
 ### `--help` command
 
-There is one handler of this command per options type. Name of the handler is `ArgumentParsing.Generated.HelpCommandHandler_<encoded options type name>`. `<encoded options type name>` is full options type name with dots (`.`) replaced with underscores (`_`). So if your options type if `YourAppName.Options`, name of its help command handler is `ArgumentParsing.Generated.HelpCommandHandler_YourAppName_Options`.
+There is one handler of this command per options type. Name of the handler is `ArgumentParsing.Generated.HelpCommandHandler_<encoded options type name>`. `<encoded options type name>` is full options type name with dots (`.`) replaced with underscores (`_`). So if your options type is `YourAppName.Options`, name of its help command handler is `ArgumentParsing.Generated.HelpCommandHandler_YourAppName_Options`.
 
 Calling help command handler writes default help screen to `Console.Out` and always returns exit code `0`.
 
