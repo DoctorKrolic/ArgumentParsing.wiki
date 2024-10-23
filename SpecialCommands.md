@@ -222,7 +222,7 @@ class InfoCommandHandler : ISpecialCommandHandler
     }
 }
 ```
-> [!NOTE]
+> [!TIP]
 > In order to replace a built-in handler, you need to disable default implementation and provide your own as an additional handler. For instance, here is how you can replace a built-in `--help` command:
 > ```cs
 > using ArgumentParsing;
